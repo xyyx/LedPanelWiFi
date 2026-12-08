@@ -210,10 +210,13 @@ inline void drawPixelXYF(float x, float y, CRGB color) {
 // подготовка кадра: параметры эффекта -> переменные исходного API
 inline void fx3_prepareFrame(uint8_t aMode) {
   fx3_modes[0].Scale = (uint8_t)map8(getEffectScaleParamValue(aMode), 0, 100);
-  // В прошивке "скорость эффекта" - это интервал кадра (больше = медленнее),
-  // а в исходной коллекции Speed - это "быстрее". Поэтому инвертируем.
-  fx3_modes[0].Speed = 255 - getEffectSpeedValue(aMode);
+  // Ползунок "Скорость": больше значение = быстрее (как и написано в подсказке)
+  fx3_modes[0].Speed = getEffectSpeedValue(aMode);
   if (fx3_modes[0].Speed == 0) fx3_modes[0].Speed = 1;
+  // Палитра зависит от Scale - обновляем каждый кадр, иначе цвет меняется только
+  // после перезапуска эффекта
+  fx3_paletteInit();
+  setCurrentPalette();
 }
 
 // Проверка габаритов: эффекты используют статические буферы под максимальный

@@ -98,7 +98,7 @@ export class EffectParamsComponent extends Base implements OnInit {
     {id: 18, name: 'Шумящий лес',     label1: 'Размер пятна',  label2: '',         tooltip1: 'ef_NZ_tt_1', tooltip2: ''          },
     {id: 19, name: 'Морской прибой',  label1: 'Размер пятна',  label2: '',         tooltip1: 'ef_NZ_tt_1', tooltip2: ''          },
     {id: 20, name: 'Смена цвета',     label1: '',              label2: '',         tooltip1: '',           tooltip2: ''          },
-    {id: 21, name: 'Светлячки',       label1: 'Количество',    label2: '',         tooltip1: 'ef_20_tt_1', tooltip2: ''          },
+    {id: 21, name: 'Светлячки',       label1: 'Количество',    label2: '',         tooltip1: 'ef_21_tt_1', tooltip2: ''          },
     {id: 22, name: 'Водоворот',       label1: '',              label2: 'Сегменты', tooltip1: '',           tooltip2: 'ef_SG_tt_2'},
     {id: 23, name: 'Циклон',          label1: 'Затухание',     label2: 'Сегменты', tooltip1: 'ef_23_tt_1', tooltip2: 'ef_SG_tt_2'},
     {id: 24, name: 'Мерцание',        label1: '',              label2: '',         tooltip1: '',           tooltip2: ''          },

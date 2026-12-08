@@ -3540,6 +3540,8 @@ String getStateValue(const String& key, int8_t effect, bool shrt) {
 
   // Контраст
   if (key == "BE") {
+    // у эффектов fx3 контраст не используется (FX3_ENABLE здесь ещё не определён)
+    if (effect >= MC_FX_FIRST && effect <= MC_FX_LAST) return "X";
     String tmp(getEffectContrast(effect));
     if (shrt) {
       if (effect == MC_PACIFICA || effect == MC_DAWN_ALARM || effect == MC_MAZE || effect == MC_SNAKE || effect == MC_TETRIS || effect == MC_ARKANOID || effect == MC_CLOCK || effect == MC_SDCARD) {
@@ -5058,13 +5060,16 @@ String getParamNameForMode(uint8_t mode) {
      str = F("Цвет часов");
      break;
    // --- эффекты из коллекции effects.ino (fx3) ---
-   // У этих эффектов параметр #1 управляет цветом (палитра/оттенок)
+   // Параметр #1 управляет цветом (палитра или оттенок)
    case MC_FX_COMET:
+   case MC_FX_RAIN:
    case MC_FX_SPIRO:
    case MC_FX_WHIRL:
    case MC_FX_WAVE:
    case MC_FX_BOUNCE:
+   case MC_FX_LAVALAMP:
    case MC_FX_OSCILLATOR:
+   case MC_FX_FIRE2020:
    case MC_FX_ATTRACT:
    case MC_FX_SMOKE:
    case MC_FX_SAND:
@@ -5072,14 +5077,11 @@ String getParamNameForMode(uint8_t mode) {
    case MC_FX_FIRE2021:
      str = F("Цвет");
      break;
-   // У остальных - масштаб (плотность/размер частиц)
+   // Параметр #1 - масштаб (размер/количество частиц)
    case MC_FX_STORM:
    case MC_FX_BBALLS:
-   case MC_FX_RAIN:
    case MC_FX_FIRE2018:
-   case MC_FX_LAVALAMP:
    case MC_FX_DNA:
-   case MC_FX_FIRE2020:
    case MC_FX_NEXUS:
    case MC_FX_STARFIELD:
      str = F("Масштаб");

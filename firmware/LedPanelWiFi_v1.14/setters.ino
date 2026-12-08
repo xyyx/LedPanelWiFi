@@ -240,6 +240,15 @@ void set_ShowTempTextProps(int8_t value) {
 
 #endif
 
+// Перезапустить текущий fx3-эффект, чтобы он перечитал параметры из настроек
+static void fx3_reinitIfCurrent(uint8_t effect) {
+  #if (FX3_ENABLE == 1)
+  if (effect >= MC_FX_FIRST && effect <= MC_FX_LAST && effect == thisMode) loadingFlag = true;
+  #else
+  (void)effect;
+  #endif
+}
+
 // EF thisMode
 // EN thisMode
 void set_thisMode(int8_t value) {
@@ -341,6 +350,8 @@ void set_EffectSpeed(uint8_t effect, uint8_t value) {
     commandSetEffectSpeed(value);
     syncEffectSpeed = value;
   #endif
+
+  fx3_reinitIfCurrent(effect);
 }
 
 // BE
@@ -358,6 +369,8 @@ void set_EffectContrast(uint8_t effect, uint8_t value) {
     commandSetEffectContrast(value);
     syncEffectContrast = value;
   #endif
+
+  fx3_reinitIfCurrent(effect);
 }
 
 // SS
@@ -375,6 +388,8 @@ void set_EffectScaleParam(uint8_t effect, uint8_t value) {
     commandSetEffectParam(value);
     syncEffectParam1 = value;
   #endif
+
+  fx3_reinitIfCurrent(effect);
 }
 
 // SQ
@@ -392,6 +407,8 @@ void set_EffectScaleParam2(uint8_t effect, uint8_t value) {
     commandSetEffectParam2(value);
     syncEffectParam2 = value;
   #endif
+
+  fx3_reinitIfCurrent(effect);
 }
 
 // TE textOverlayEnabled
