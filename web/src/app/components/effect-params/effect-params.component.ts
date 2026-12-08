@@ -174,8 +174,11 @@ export class EffectParamsComponent extends Base implements OnInit {
     } else {
       this.labelParam1   = this.model.paramName1;
       this.labelParam2   = this.model.paramName2;
-      this.tooltipParam1 = this.L.$('Вариант отображения эффекта.');
-      this.tooltipParam2 = this.L.$('Вариант отображения эффекта.');
+      // Подсказка по фактическому смыслу параметра, а не общая
+      const n1 = (this.model.paramName1 || '').toLowerCase();
+      const n2 = (this.model.paramName2 || '').toLowerCase();
+      this.tooltipParam1 = n1.includes('цвет') ? this.L.$('Цвет эффекта.') : (n1.includes('масштаб') ? this.L.$('Масштаб эффекта.') : this.L.$('Вариант отображения эффекта.'));
+      this.tooltipParam2 = n2.includes('цвет') ? this.L.$('Цвет эффекта.') : (n2.includes('масштаб') ? this.L.$('Масштаб эффекта.') : this.L.$('Вариант отображения эффекта.'));
     }
   }
 
