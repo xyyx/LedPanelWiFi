@@ -703,7 +703,9 @@ void process() {
     static uint32_t last_settings_backup = 0;
     if (last_settings_backup == 0 || (uint32_t)(millis() - last_settings_backup) > 1800000UL) {
       last_settings_backup = millis();
-      saveEepromToFile(F("FS"));
+      if (ESP.getFreeHeap() > 12000) {          // при нехватке памяти бэкап не делаем
+        saveEepromToFile(F("FS"));
+      }
     }
   }
 }

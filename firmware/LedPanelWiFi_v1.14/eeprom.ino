@@ -3044,7 +3044,8 @@ bool saveEepromToFile(const String& pStorage) {
 
   // Проверить что все ок, файл резервной копии на месте  
   eeprom_backup = checkEepromBackup();
-  
+
+  free(buf);            // иначе в успешном пути терялось EEPROM_MAX байт на каждый вызов
   return ok;
 }
 
