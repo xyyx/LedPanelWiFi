@@ -1455,8 +1455,8 @@ void    putAM6days(uint8_t v) { putModeDaysRaw(1525, v); }
 bool modeDayAllowed(uint8_t mask) {
   if (mask == 0xFF) return true;        // не задано - работает как раньше
   if (!init_time)   return true;        // время неизвестно - не фильтруем
-  uint8_t wd = weekday();               // 1 = воскресенье ... 7 = суббота
-  uint8_t day = (uint8_t)((wd + 5) % 7); // 0 = Пн ... 6 = Вс
+  uint8_t wd = weekday();               // tm_wday: 0 = воскресенье ... 6 = суббота
+  uint8_t day = (uint8_t)((wd + 6) % 7); // 0 = Пн ... 6 = Вс
   return (mask & (uint8_t)(1U << day)) != 0;
 }
 

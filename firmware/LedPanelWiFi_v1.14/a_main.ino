@@ -4181,6 +4181,27 @@ String getStateValue(const String& key, int8_t effect, bool shrt) {
     return str;
   }
 
+  // DT - диагностика расписания: день недели, время, флаг синхронизации времени,
+  //      флаги "режим уже срабатывал" и маски дней
+  if (key == "DT") {
+    String str("DT:");
+    str += weekday();            // 1=Вс ... 7=Сб
+    str += "|";
+    str += day(); str += "."; str += month(); str += "."; str += year();
+    str += "|";
+    str += hour(); str += ":"; str += minute(); str += ":"; str += second();
+    str += "|t=";   str += init_time ? 1 : 0;
+    str += "|r=";   str += AM1_running ? 1 : 0;
+                    str += AM2_running ? 1 : 0;
+                    str += AM3_running ? 1 : 0;
+                    str += AM4_running ? 1 : 0;
+    str += "|d=";   str += AM1_days; str += ',';
+                    str += AM2_days; str += ',';
+                    str += AM3_days; str += ',';
+                    str += AM4_days;
+    return str;
+  }
+
   // freemem - количество свободной памяти
   if (key == "FM") {
     int32_t freemem = ESP.getFreeHeap();

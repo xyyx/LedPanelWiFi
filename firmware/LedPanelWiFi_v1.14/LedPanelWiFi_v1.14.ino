@@ -352,7 +352,6 @@
 #include "timeProcessor.h"  // Класс менеджмента времени (NTP, работа с временем)
 
 void setup() {
-  loadModeDays();   // дни недели для режимов расписания
 
 
   #if defined(ESP8266)
@@ -372,6 +371,8 @@ void setup() {
   MAX_EFFECT = CountTokens(EFFECT_LIST, ',');
 
   initializeEEPROM();
+
+  loadModeDays();   // дни недели режимов - после инициализации EEPROM
 
   if (vDEBUG_SERIAL) {
     Serial.begin(115200);
