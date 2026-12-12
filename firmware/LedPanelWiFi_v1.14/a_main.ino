@@ -4199,6 +4199,13 @@ String getStateValue(const String& key, int8_t effect, bool shrt) {
                     str += AM2_days; str += ',';
                     str += AM3_days; str += ',';
                     str += AM4_days;
+    str += "|lwm="; str += heap_low_water;
+    str += "|rs=";
+    #if defined(ESP8266)
+    str += ESP.getResetReason();
+    #else
+    str += String((int)esp_reset_reason());
+    #endif
     return str;
   }
 

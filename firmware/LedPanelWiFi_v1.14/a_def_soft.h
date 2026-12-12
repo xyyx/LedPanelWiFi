@@ -688,6 +688,7 @@ uint8_t  eeprom_id = 0;                     // Текущая версия EEPRO
 bool     isEEPROMInitialized = false;       // EEPROM мнициализирован и содержит корректные данные
 bool     eepromModified = false;            // флаг: EEPROM изменен, требует сохранения
 bool     eepromSaveNow = false;
+uint32_t heap_low_water = 0xFFFFFFFF;   // минимум свободной памяти с момента старта
 
 // ---------------------------------------------------------------
 

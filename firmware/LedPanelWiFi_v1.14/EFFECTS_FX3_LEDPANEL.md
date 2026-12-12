@@ -18,8 +18,8 @@
 | USE_SD / USE_MP3 / USE_TM1637 / USE_E131 / USE_MQTT | 0 / 0 / 0 / 0 / 0 |
 | USE_WEATHER / BIG_FONT | 1 / 0 |
 
-`a_def_soft.h`: `NETWORK_SSID "1-old"`, пароль, `DEFAULT_IP 192.168.1.123`,
-`WEATHER_REGION_YDX 36`, `EEPROM_OK` 0xE3 → 0xE4 (одноразовый сброс настроек эффектов).
+`a_def_soft.h`: `NETWORK_SSID "your-ssid"`, пароль, `DEFAULT_IP <IP панели>`,
+`WEATHER_REGION_YDX 62 (значение по умолчанию)`, `EEPROM_OK` 0xE3 → 0xE4 (одноразовый сброс настроек эффектов).
 
 `eeprom.ino`: `EEPROM_MAX` 1536 → 2048 (больше эффектов = больше блоков параметров:
 800 + 74×10 = 1540 байт).
@@ -72,7 +72,7 @@ Web-интерфейс (файлы в LittleFS) OTA не затрагивает 
 ```
 & "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" `
   "$env:LOCALAPPDATA\Arduino15\packages\esp8266\hardware\esp8266\3.1.2\tools\espota.py" `
-  -i 192.168.1.123 -f "C:\Users\xyyx\Desktop\GyverPanelWiFi-master\OTA\LedPanelWiFi_v1.14_32x8_fx3.bin" -r
+  -i <IP панели> -f "C:\Users\xyyx\Desktop\GyverPanelWiFi-master\OTA\LedPanelWiFi_v1.14_32x8_fx3.bin" -r
 ```
 
 После первого запуска один раз сбросятся настройки эффектов (EEPROM_OK), Wi-Fi

@@ -54,6 +54,27 @@ static void handleStaticGz(AsyncWebServerRequest *request) {
   String plain = base + url;
   String gz    = plain + ".gz";
 
+  // Браузер при холодной загрузке тянет ~30 файлов; если heap поджимает -
+  // притормозим ответ, чтобы предыдущие передачи успели освободить буферы
+  // Разносим старты отдачи файлов: одновременная передача десятков файлов
+  // (холодная загрузка веба) роняла свободную память почти до нуля
+  {
+    static uint32_t last_static_start = 0;
+    uint32_t now = millis();
+    if (last_static_start != 0) {
+      uint8_t guard = 0;
+      while ((uint32_t)(millis() - last_static_start) < 25UL && guard++ < 20) delay(2);
+    }
+    last_static_start = millis();
+  }
+  if (ESP.getFreeHeap() < 10000) {
+    for (uint8_t i = 0; i < 80 && ESP.getFreeHeap() < 14000; i++) delay(10);
+    if (ESP.getFreeHeap() < 5000) {
+      request->send(503, F("text/plain"), F("Busy"));
+      return;
+    }
+  }
+
   bool acceptGz = false;
   if (request->hasHeader("Accept-Encoding")) {
     acceptGz = request->header("Accept-Encoding").indexOf("gzip") >= 0;
